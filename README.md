@@ -215,46 +215,48 @@ flowchart TD
     classDef job fill:#fff3e0,stroke:#e65100,stroke-width:2px,color:#bf360c;
 
     subgraph SERVIDORES[" 🖥️ Servidores & Perfiles "]
-        S1["secureit.servers.list"]:::srv
-        S2["secureit.servers.get"]:::srv
-        S3["secureit.servers.add"]:::srv
-        S4["secureit.servers.enrollment_status"]:::srv
-        S5["secureit.servers.verify"]:::srv
-        S6["secureit.servers.remove"]:::srv
-        S7["secureit.access_profiles.list"]:::srv
+        S1["secureit_servers_list"]:::srv
+        S2["secureit_servers_get"]:::srv
+        S3["secureit_servers_add"]:::srv
+        S4["secureit_servers_enrollment_status"]:::srv
+        S5["secureit_servers_verify"]:::srv
+        S6["secureit_servers_remove"]:::srv
+        S7["secureit_access_profiles_list"]:::srv
     end
 
     subgraph ACCIONES[" ⚙️ Acciones & Control "]
-        A1["secureit.actions.list"]:::act
-        A2["secureit.ssh.execute_action"]:::act
-        A3["secureit.ssh.execute_command"]:::act
+        A1["secureit_actions_list"]:::act
+        A2["secureit_ssh_execute_action"]:::act
+        A3["secureit_ssh_execute_command"]:::act
     end
 
     subgraph TRABAJOS[" 📜 Trabajos & Credenciales "]
-        J1["secureit.jobs.get"]:::job
-        J2["secureit.jobs.cancel"]:::job
-        J3["secureit.credentials.rotate"]:::job
+        J1["secureit_jobs_get"]:::job
+        J2["secureit_jobs_cancel"]:::job
+        J3["secureit_credentials_rotate"]:::job
+        J4["secureit_credentials_add"]:::job
     end
 ```
 
 ### Detalle de Funcionalidades
 
 1. **Gestión de Inventario de Servidores**:
-   - `secureit.servers.list`: Consulta servidores filtrados por ambiente (`dev`, `test`, `staging`, `prod`) o etiquetas.
-   - `secureit.servers.get`: Obtiene metadatos de configuración, dueño y criticidad.
-   - `secureit.servers.add`: Registra un nuevo servidor para flujo de enrolamiento seguro.
-   - `secureit.servers.enrollment_status`: Verifica si el servidor tiene aprobada la identidad y el binding.
-   - `secureit.servers.verify`: Valida y activa servidores pendientes de enrolamiento.
-   - `secureit.servers.remove`: Elimina de forma segura un servidor del inventario con motivo de auditoría.
+   - `secureit_servers_list`: Consulta servidores filtrados por ambiente (`dev`, `test`, `staging`, `prod`) o etiquetas.
+   - `secureit_servers_get`: Obtiene metadatos de configuración, dueño y criticidad.
+   - `secureit_servers_add`: Registra un nuevo servidor para flujo de enrolamiento seguro.
+   - `secureit_servers_enrollment_status`: Verifica si el servidor tiene aprobada la identidad y el binding.
+   - `secureit_servers_verify`: Valida y activa servidores pendientes de enrolamiento.
+   - `secureit_servers_remove`: Elimina de forma segura un servidor del inventario con motivo de auditoría.
 2. **Acciones Tipadas y Diagnóstico**:
-   - `secureit.access_profiles.list`: Consulta los perfiles de acceso autorizados por modo de conexión.
-   - `secureit.actions.list`: Muestra el catálogo de acciones pre-aprobadas (`os.disk_usage`, `os.service_status`).
-   - `secureit.ssh.execute_action`: Ejecuta acciones parametrizadas con validación JSON Schema.
-   - `secureit.ssh.execute_command`: Solicita ejecución de comandos especiales (requiere aprobación explícita).
+   - `secureit_access_profiles_list`: Consulta los perfiles de acceso autorizados por modo de conexión.
+   - `secureit_actions_list`: Muestra el catálogo de acciones pre-aprobadas (`os.disk_usage`, `os.service_status`).
+   - `secureit_ssh_execute_action`: Ejecuta acciones parametrizadas con validación JSON Schema.
+   - `secureit_ssh_execute_command`: Solicita ejecución de comandos especiales (requiere aprobación explícita).
 3. **Control de Trabajos y Auditoría**:
-   - `secureit.jobs.get`: Consulta resultados de ejecución limpiando automáticamente cualquier fragmento con apariencia de secreto.
-   - `secureit.jobs.cancel`: Cancela trabajos en progreso o pendientes de aprobación.
-   - `secureit.credentials.rotate`: Dispara solicitudes de rotación ciega de credenciales sin revelar contraseñas.
+   - `secureit_jobs_get`: Consulta resultados de ejecución limpiando automáticamente cualquier fragmento con apariencia de secreto.
+   - `secureit_jobs_cancel`: Cancela trabajos en progreso o pendientes de aprobación.
+   - `secureit_credentials_rotate`: Dispara solicitudes de rotación ciega de credenciales sin revelar contraseñas.
+   - `secureit_credentials_add`: Registra o importa una credencial de acceso (clave SSH o contraseña).
 
 ---
 

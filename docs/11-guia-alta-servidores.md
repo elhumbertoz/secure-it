@@ -50,9 +50,9 @@ combinan ambos canales para dar de alta y operar el servidor.
 
 ## Paso 1 — Registrar o importar la credencial (Agente o Consola)
 
-La credencial SSH (ya sea clave privada o contraseña de usuario) se puede registrar **directamente desde el Agente** mediante la herramienta MCP `secureit.credentials.add`, o bien por la consola administrativa web (`http://127.0.0.1:4000`) o el endpoint HTTP `POST /api/credentials`. El backend escribe el secreto directamente en el gestor de secretos cifrado y solo almacena el valor enmascarado `maskedValue: ••••••••`.
+La credencial SSH (ya sea clave privada o contraseña de usuario) se puede registrar **directamente desde el Agente** mediante la herramienta MCP `secureit_credentials_add` (o `secureit.credentials.add`), o bien por la consola administrativa web (`http://127.0.0.1:4000`) o el endpoint HTTP `POST /api/credentials`. El backend escribe el secreto directamente en el gestor de secretos cifrado y solo almacena el valor enmascarado `maskedValue: ••••••••`.
 
-### Opción A: Vía Agente MCP (`secureit.credentials.add`) (Recomendado para el Agente)
+### Opción A: Vía Agente MCP (`secureit_credentials_add`) (Recomendado para el Agente)
 El Agente puede ejecutar la llamada MCP con la credencial proporcionada por el usuario:
 ```json
 {

@@ -884,34 +884,35 @@ export class SqliteControlPlane {
   }
 
   private async dispatch(toolName: string, input: JsonObject, context: RequestContext): Promise<JsonObject> {
-    switch (toolName) {
-      case "secureit.servers.list":
+    const normalized = toolName.replace(/\./g, "_");
+    switch (normalized) {
+      case "secureit_servers_list":
         return this.listServers(input, context);
-      case "secureit.servers.get":
+      case "secureit_servers_get":
         return this.getServer(input, context);
-      case "secureit.access_profiles.list":
+      case "secureit_access_profiles_list":
         return this.listProfiles(input);
-      case "secureit.servers.add":
+      case "secureit_servers_add":
         return this.addServer(input, context);
-      case "secureit.servers.enrollment_status":
+      case "secureit_servers_enrollment_status":
         return this.enrollmentStatus(input, context);
-      case "secureit.servers.verify":
+      case "secureit_servers_verify":
         return this.verifyServer(input, context);
-      case "secureit.servers.remove":
+      case "secureit_servers_remove":
         return this.removeServer(input, context);
-      case "secureit.actions.list":
+      case "secureit_actions_list":
         return this.listActions(input);
-      case "secureit.ssh.execute_action":
+      case "secureit_ssh_execute_action":
         return this.executeAction(input, context);
-      case "secureit.ssh.execute_command":
+      case "secureit_ssh_execute_command":
         return this.executeCommand(input, context);
-      case "secureit.jobs.get":
+      case "secureit_jobs_get":
         return this.getJob(input, context);
-      case "secureit.jobs.cancel":
+      case "secureit_jobs_cancel":
         return this.cancelJob(input, context);
-      case "secureit.credentials.rotate":
+      case "secureit_credentials_rotate":
         return this.rotateCredential(input, context);
-      case "secureit.credentials.add":
+      case "secureit_credentials_add":
         return this.addCredentialTool(input, context);
       default:
         throw new DomainError("NOT_FOUND", "La herramienta solicitada no existe");

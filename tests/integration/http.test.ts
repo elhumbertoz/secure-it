@@ -130,12 +130,12 @@ describe("MCP remoto por Streamable HTTP", () => {
 
     const listed = await client.listTools();
     expect(listed.tools.map((tool) => tool.name).sort()).toEqual([
-      "secureit.access_profiles.list",
-      "secureit.servers.enrollment_status",
-      "secureit.servers.get",
-      "secureit.servers.list"
+      "secureit_access_profiles_list",
+      "secureit_servers_enrollment_status",
+      "secureit_servers_get",
+      "secureit_servers_list"
     ]);
-    const result = await client.callTool({ name: "secureit.servers.list", arguments: {} });
+    const result = await client.callTool({ name: "secureit_servers_list", arguments: {} });
     expect(result.isError).not.toBe(true);
     expect(recorder.calls).toHaveLength(1);
     expect(recorder.calls[0]?.context.subject).toBe("http-test-subject");

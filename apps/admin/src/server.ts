@@ -117,7 +117,7 @@ export function createAdminServer(options: CreateAdminServerOptions = {}) {
   app.post("/api/servers", async (req: Request, res: Response) => {
     try {
       const context = adminContextOf(req)!.ctx!;
-      const result = await controlPlane.call("secureit.servers.add", req.body, context);
+      const result = await controlPlane.call("secureit_servers_add", req.body, context);
       res.status(201).json(result);
     } catch (err) {
       handleError(res, err);
@@ -129,7 +129,7 @@ export function createAdminServer(options: CreateAdminServerOptions = {}) {
       const id = String(req.params.id);
       const context = adminContextOf(req)!.ctx!;
       const result = await controlPlane.call(
-        "secureit.servers.remove",
+        "secureit_servers_remove",
         { server_id: id, reason: "Baja de servidor desde la consola web admin", idempotency_key: crypto.randomUUID() },
         context
       );

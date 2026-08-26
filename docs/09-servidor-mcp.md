@@ -127,9 +127,7 @@ del manifiesto. Así el mismo agente no puede solicitar y aprobar su operación.
 
 ## Catálogo de herramientas
 
-Los nombres usan el prefijo `secureit.` para reducir colisiones cuando un cliente
-agrega varios servidores MCP. La definición JSON completa se encuentra en
-[mcp-tools.json](../spec/mcp-tools.json).
+Los nombres usan el formato con guiones bajos (`secureit_*`) para cumplir con el estándar de nombres de herramientas MCP y modelos de lenguaje (`^[a-zA-Z0-9_-]{1,64}$`). La definición JSON completa se encuentra en [mcp-tools.json](../spec/mcp-tools.json).
 
 Ejemplo de invocación compatible:
 
@@ -139,7 +137,7 @@ Ejemplo de invocación compatible:
   "id": 42,
   "method": "tools/call",
   "params": {
-    "name": "secureit.ssh.execute_action",
+    "name": "secureit_ssh_execute_action",
     "arguments": {
       "action_id": "os.disk_usage",
       "action_version": 1,

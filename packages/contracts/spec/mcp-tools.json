@@ -10,7 +10,7 @@
   },
   "tools": [
     {
-      "name": "secureit.servers.list",
+      "name": "secureit_servers_list",
       "title": "Listar servidores autorizados",
       "description": "Lista la vista reducida del inventario que puede ver la identidad actual. Nunca devuelve credenciales, bindings o referencias de secretos.",
       "inputSchema": {
@@ -72,7 +72,7 @@
       }
     },
     {
-      "name": "secureit.servers.get",
+      "name": "secureit_servers_get",
       "title": "Consultar un servidor",
       "description": "Devuelve metadatos no secretos de un servidor autorizado por su UUID lógico.",
       "inputSchema": {
@@ -103,7 +103,7 @@
       }
     },
     {
-      "name": "secureit.access_profiles.list",
+      "name": "secureit_access_profiles_list",
       "title": "Listar perfiles de acceso",
       "description": "Lista perfiles lógicos utilizables para altas. No devuelve principales reales, rutas del gestor de secretos o material de autenticación.",
       "inputSchema": {
@@ -144,7 +144,7 @@
       }
     },
     {
-      "name": "secureit.servers.add",
+      "name": "secureit_servers_add",
       "title": "Registrar un servidor",
       "description": "Alta unificada de servidor: proporciona name, username y password para registrar inventario, guardar la credencial cifrada, asociarla y dejar el servidor listo ('managed') en una sola llamada.",
       "inputSchema": {
@@ -242,7 +242,7 @@
       }
     },
     {
-      "name": "secureit.servers.enrollment_status",
+      "name": "secureit_servers_enrollment_status",
       "title": "Consultar estado de enrolamiento",
       "description": "Informa los pasos de alta pendientes sin devolver tokens de bootstrap ni credenciales.",
       "inputSchema": {
@@ -267,7 +267,7 @@
       }
     },
     {
-      "name": "secureit.servers.verify",
+      "name": "secureit_servers_verify",
       "title": "Verificar identidad y acceso",
       "description": "Solicita una verificación ciega de identidad y conectividad para un servidor pendiente. Nunca usa Trust On First Use.",
       "inputSchema": {
@@ -292,7 +292,7 @@
       }
     },
     {
-      "name": "secureit.servers.remove",
+      "name": "secureit_servers_remove",
       "title": "Eliminar un servidor del inventario",
       "description": "Elimina de forma segura un servidor registrado en el inventario. Requiere motivo de auditoría y clave de idempotencia.",
       "inputSchema": {
@@ -317,7 +317,7 @@
       }
     },
     {
-      "name": "secureit.actions.list",
+      "name": "secureit_actions_list",
       "title": "Listar acciones SSH tipadas",
       "description": "Lista las acciones revisadas que la identidad actual puede solicitar.",
       "inputSchema": {
@@ -355,7 +355,7 @@
       }
     },
     {
-      "name": "secureit.ssh.execute_action",
+      "name": "secureit_ssh_execute_action",
       "title": "Ejecutar una acción SSH tipada",
       "description": "Solicita una acción revisada sobre servidores exactos. No acepta hosts, usuarios, opciones SSH o credenciales.",
       "inputSchema": {
@@ -392,7 +392,7 @@
       }
     },
     {
-      "name": "secureit.ssh.execute_command",
+      "name": "secureit_ssh_execute_command",
       "title": "Ejecutar un script SSH",
       "description": "Ejecuta un script o comando SSH en los servidores administrados sin revelar credenciales. Ejecuta directamente el comando y retorna los resultados inmediatamente.",
       "inputSchema": {
@@ -454,7 +454,7 @@
       }
     },
     {
-      "name": "secureit.jobs.get",
+      "name": "secureit_jobs_get",
       "title": "Consultar un trabajo",
       "description": "Devuelve estado y resultados sanitizados de un trabajo que la identidad actual puede consultar.",
       "inputSchema": {
@@ -498,7 +498,7 @@
       }
     },
     {
-      "name": "secureit.jobs.cancel",
+      "name": "secureit_jobs_cancel",
       "title": "Cancelar un trabajo",
       "description": "Solicita la cancelación de un trabajo autorizado. La respuesta indica si la detención fue posible.",
       "inputSchema": {
@@ -523,7 +523,7 @@
       }
     },
     {
-      "name": "secureit.credentials.rotate",
+      "name": "secureit_credentials_rotate",
       "title": "Rotar una credencial sin verla",
       "description": "Rota inmediatamente la contraseña en el servidor, verifica el nuevo login y actualiza el almacén cifrado. No acepta ni devuelve secretos.",
       "inputSchema": {
@@ -558,7 +558,7 @@
       }
     },
     {
-      "name": "secureit.credentials.add",
+      "name": "secureit_credentials_add",
       "title": "Registrar o importar una credencial",
       "description": "Registra una credencial de acceso (clave SSH o contraseña de usuario). Al agregar un servidor con usuario y contraseña, usa esta herramienta primero especificando el alias (ej: 'ssh-servidor:usuario' o 'usuario@servidor') y el secreto en secret_value.",
       "inputSchema": {

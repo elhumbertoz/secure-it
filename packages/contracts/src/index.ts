@@ -26,26 +26,27 @@ const parsedCatalog = JSON.parse(readFileSync(catalogPath, "utf8")) as ToolCatal
 export const toolCatalog = Object.freeze(parsedCatalog);
 
 const requiredScopes: Readonly<Record<string, string>> = Object.freeze({
-  "secureit.servers.list": "secureit:servers:read",
-  "secureit.servers.get": "secureit:servers:read",
-  "secureit.access_profiles.list": "secureit:servers:read",
-  "secureit.servers.add": "secureit:servers:write",
-  "secureit.servers.enrollment_status": "secureit:servers:read",
-  "secureit.servers.verify": "secureit:servers:write",
-  "secureit.servers.remove": "secureit:servers:write",
-  "secureit.actions.list": "secureit:actions:read",
-  "secureit.ssh.execute_action": "secureit:ssh:action",
-  "secureit.ssh.execute_command": "secureit:ssh:command",
-  "secureit.jobs.get": "secureit:jobs:read",
-  "secureit.jobs.cancel": "secureit:jobs:cancel",
-  "secureit.credentials.rotate": "secureit:credentials:rotate",
-  "secureit.credentials.add": "secureit:credentials:write"
+  "secureit_servers_list": "secureit:servers:read",
+  "secureit_servers_get": "secureit:servers:read",
+  "secureit_access_profiles_list": "secureit:servers:read",
+  "secureit_servers_add": "secureit:servers:write",
+  "secureit_servers_enrollment_status": "secureit:servers:read",
+  "secureit_servers_verify": "secureit:servers:write",
+  "secureit_servers_remove": "secureit:servers:write",
+  "secureit_actions_list": "secureit:actions:read",
+  "secureit_ssh_execute_action": "secureit:ssh:action",
+  "secureit_ssh_execute_command": "secureit:ssh:command",
+  "secureit_jobs_get": "secureit:jobs:read",
+  "secureit_jobs_cancel": "secureit:jobs:cancel",
+  "secureit_credentials_rotate": "secureit:credentials:rotate",
+  "secureit_credentials_add": "secureit:credentials:write"
 });
 
 export const allDemoScopes = Object.freeze([...new Set(Object.values(requiredScopes))]);
 
 export function requiredScopeFor(toolName: string): string {
-  const scope = requiredScopes[toolName];
+  const normalized = toolName.replace(/\./g, "_");
+  const scope = requiredScopes[normalized] ?? requiredScopes[toolName];
   if (!scope) throw new Error(`No hay un scope registrado para ${toolName}`);
   return scope;
 }
@@ -90,7 +91,8 @@ function validate(
   side: "input" | "output",
   value: unknown
 ): asserts value is JsonObject {
-  const validator = validators.get(toolName);
+  const normalized = toolName.replace(/\./g, "_");
+  const validator = validators.get(normalized) ?? validators.get(toolName);
   if (!validator) throw new Error(`Herramienta desconocida: ${toolName}`);
   if (!validator(value)) {
     throw new ContractValidationError(toolName, side, [...(validator.errors ?? [])]);
@@ -106,7 +108,8 @@ export function validateToolOutput(toolName: string, value: unknown): asserts va
 }
 
 export function getTool(toolName: string): ToolDefinition {
-  const tool = toolCatalog.tools.find((candidate) => candidate.name === toolName);
+  const normalized = toolName.replace(/\./g, "_");
+  const tool = toolCatalog.tools.find((candidate) => candidate.name === normalized || candidate.name === toolName);
   if (!tool) throw new Error(`Herramienta desconocida: ${toolName}`);
   return tool;
 }

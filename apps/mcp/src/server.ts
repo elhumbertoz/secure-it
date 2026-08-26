@@ -72,15 +72,16 @@ export function createMcpServer(options: McpServerOptions = {}): Server {
       outputSchema: tool.outputSchema as Tool["outputSchema"],
       annotations: {
         readOnlyHint: isReadOnly(tool.name),
-        destructiveHint: tool.name === "secureit.credentials.rotate" || tool.name === "secureit.servers.remove",
-        idempotentHint: isReadOnly(tool.name) || tool.name !== "secureit.ssh.execute_command",
+        destructiveHint: tool.name === "secureit_credentials_rotate" || tool.name === "secureit_servers_remove" || tool.name === "secureit.credentials.rotate" || tool.name === "secureit.servers.remove",
+        idempotentHint: isReadOnly(tool.name) || (tool.name !== "secureit_ssh_execute_command" && tool.name !== "secureit.ssh.execute_command"),
         openWorldHint: false
       }
     }))
   }));
 
   server.setRequestHandler(CallToolRequestSchema, async (request): Promise<CallToolResult> => {
-    const tool = visibleTools.find((candidate) => candidate.name === request.params.name);
+    const normalizedName = request.params.name.replace(/\./g, "_");
+    const tool = visibleTools.find((candidate) => candidate.name === request.params.name || candidate.name === normalizedName);
     if (!tool) {
       return toolError("POLICY_DENIED", "La herramienta no existe o no está autorizada");
     }
@@ -109,7 +110,8 @@ export function createMcpServer(options: McpServerOptions = {}): Server {
 }
 
 function isReadOnly(toolName: string): boolean {
-  return toolName.endsWith(".list") || toolName.endsWith(".get") || toolName.endsWith("enrollment_status");
+  const normalized = toolName.replace(/\./g, "_");
+  return normalized.endsWith("_list") || normalized.endsWith("_get") || normalized.endsWith("enrollment_status") || toolName.endsWith(".list") || toolName.endsWith(".get");
 }
 
 function toSafeToolError(error: unknown): CallToolResult {

@@ -20,10 +20,10 @@ describe("servidor MCP", () => {
 
     const listed = await client.listTools();
     expect(listed.tools.map((tool) => tool.name).sort()).toEqual([
-      "secureit.access_profiles.list",
-      "secureit.servers.enrollment_status",
-      "secureit.servers.get",
-      "secureit.servers.list"
+      "secureit_access_profiles_list",
+      "secureit_servers_enrollment_status",
+      "secureit_servers_get",
+      "secureit_servers_list"
     ]);
 
     const result = await client.callTool({ name: "secureit.servers.list", arguments: {} });
