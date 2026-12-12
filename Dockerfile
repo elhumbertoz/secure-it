@@ -1,4 +1,4 @@
-FROM node:22.17.1-alpine AS build
+FROM node:22.23.4-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json tsconfig.json tsconfig.base.json vitest.config.ts ./
 COPY apps ./apps
@@ -6,7 +6,7 @@ COPY packages ./packages
 COPY spec ./spec
 RUN npm ci && npm run build && npm prune --omit=dev
 
-FROM node:22.17.1-alpine AS runtime
+FROM node:22.23.4-alpine AS runtime
 ENV NODE_ENV=production \
     SECUREIT_MODE=demo
 WORKDIR /app
